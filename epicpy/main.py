@@ -17,18 +17,7 @@ from PySide6.QtGui import QFontDatabase, QIcon
 from rich.console import Console
 
 from epicpy.cli import build_parser, do_cleanup
-from epicpy.launcher.linux_launcher import (
-    create_linux_desktop_entry,
-    linux_desktop_entry_exists,
-)
-from epicpy.launcher.macos_launcher import (
-    create_macos_app_launcher,
-    macos_launcher_exists,
-)
-from epicpy.launcher.windows_launcher import (
-    create_windows_shortcut,
-    windows_shortcut_exists,
-)
+from epicpy.launcher.launcher import create_launcher, launcher_exists
 from epicpy.utils.splash_screen import SplashScreen
 
 _console = Console()
@@ -256,15 +245,8 @@ def main(argv: list[str] | None = None) -> int:
     if not running_in_ide:
         try:
             print("Making sure EPICpy application launcher exists (otherwise, create one).")
-            if platform.system() == "Linux":
-                if not linux_desktop_entry_exists("epicpy"):
-                    create_linux_desktop_entry("epicpy", "EPICpy")
-            elif platform.system() == "Darwin":
-                if not macos_launcher_exists("epicpy"):
-                    create_macos_app_launcher("epicpy", "EPICpy")
-            elif platform.system() == "Windows":
-                if not windows_shortcut_exists("epicpy"):
-                    create_windows_shortcut("epicpy", "EPICpy")
+            if not launcher_exists("EPICpy"):
+                create_launcher("epicpy", "EPICpy")
         except Exception as e:
             print(f"Unable to create application launcher: {e}")
 

@@ -10,7 +10,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "epicpy"
-version = "2026.11.18.7"
+version = "2026.12.4.1"
 authors = [
     { name = "Travis L. Seymour, PhD", email = "nogard@ucsc.edu" }
 ]
@@ -56,6 +56,7 @@ dependencies = [
     "munch>=4.0.0,<5",
     "epicpydevicelib>=0.1.0",
     "psutil>=5.9,<7.0",
+    "pyapplauncher>=0.1.0",
 ]
 
 # pip install --extra-index-url https://test.pypi.org/simple/ epiclibcpp
