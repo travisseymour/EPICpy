@@ -38,6 +38,10 @@ EOF
 
 # Option 3: notes from a markdown file (e.g., CHANGELOG.md or a dedicated release-notes.md)
 gh release create "v$(uv version --short)" --title "EPICpy v$(uv version --short)" --notes-file RELEASE-NOTES.md
+
+# Option 4: notes generated automatically
+gh release create "v$(uv version --short)" --title "EPICpy v$(uv version --short)" --generate-notes
+
 ```
 
 ---

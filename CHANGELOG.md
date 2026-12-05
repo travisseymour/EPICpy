@@ -1,5 +1,12 @@
 # EPICpy Changelog
 
+---
+
+## VERSION: 2026.12.4.1
+
+1. **CHANGED**: Swapped custom launcher code for new pyapplauncher module.
+
+---
 
 ## VERSION: 2026.11.18.6
 
